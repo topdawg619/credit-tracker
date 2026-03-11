@@ -303,6 +303,62 @@ function BureauCard({ bureau }) {
   )
 }
 
+function BureauSection({ bureauData }) {
+  const [activeTab, setActiveTab] = useState('main')
+  const allModels = bureauData.scoringModels ?? []
+  const mainBureaus  = BUREAUS  // the 3 main bureau objects already built
+  const allModelCards = allModels.map(m => ({
+    id:      m.id,
+    name:    m.name,
+    model:   m.shortName ?? m.name,
+    logo:    BUREAU_LOGO[m.id] ?? '🏛️',
+    accent:  BUREAU_ACCENT[m.id] ?? 'border-slate-500',
+    factors: m.factors.map(f => ({ label: f.name, weight: f.weight })),
+    notes:   (m.keyDifferences ?? [])[0] ?? (m.notes ?? ''),
+  }))
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-end justify-between flex-wrap gap-4">
+        <div>
+          <h2 className="text-xl font-bold text-indigo-400">🏛️ Credit Bureau Scoring Models</h2>
+          <p className="text-slate-400 text-sm mt-1">
+            Each scoring model weights your factors differently. Compare how bureaus and FICO versions stack up.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setActiveTab('main')}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              activeTab === 'main'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+            }`}
+          >
+            Major Bureaus
+          </button>
+          <button
+            onClick={() => setActiveTab('all')}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              activeTab === 'all'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+            }`}
+          >
+            All {allModelCards.length} Models
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {(activeTab === 'main' ? mainBureaus : allModelCards).map(b => (
+          <BureauCard key={b.id ?? b.name} bureau={b} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function CreditScoreSimulator() {
@@ -329,7 +385,7 @@ export default function CreditScoreSimulator() {
     setLoading(true)
     try {
       const payload = toApiPayload(ui)
-      const res = await fetch('http://localhost:3001/api/simulator/calculate', {
+      const res = await fetch('/api/simulator/calculate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

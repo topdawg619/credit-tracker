@@ -1,0 +1,14 @@
+{
+  "name": "credit-tracker",
+  "version": "1.0.0",
+  "description": "Credit Card Tracker — pay before statement date!",
+  "scripts": {
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
