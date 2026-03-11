@@ -1,0 +1,1244 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-03-10",
+    "description": "Comprehensive credit scoring models and bureau data for the Credit Tracker simulator UI",
+    "sources": [
+      "FICO official documentation",
+      "VantageScore Solutions",
+      "Equifax, Experian, TransUnion official resources",
+      "Consumer Financial Protection Bureau (CFPB)"
+    ]
+  },
+  "scoringModels": [
+    {
+      "id": "fico8",
+      "name": "FICO Score 8",
+      "shortName": "FICO 8",
+      "type": "fico",
+      "version": 8,
+      "range": {
+        "min": 300,
+        "max": 850
+      },
+      "tiers": [
+        {
+          "label": "Exceptional",
+          "min": 800,
+          "max": 850,
+          "color": "#00C853",
+          "description": "Well above average. Demonstrates exceptional creditworthiness to lenders."
+        },
+        {
+          "label": "Very Good",
+          "min": 740,
+          "max": 799,
+          "color": "#64DD17",
+          "description": "Above average. Likely to receive better-than-average rates from lenders."
+        },
+        {
+          "label": "Good",
+          "min": 670,
+          "max": 739,
+          "color": "#FFD600",
+          "description": "Near or slightly above average. Most lenders consider this a good score."
+        },
+        {
+          "label": "Fair",
+          "min": 580,
+          "max": 669,
+          "color": "#FF6D00",
+          "description": "Below average. Some lenders will approve but at higher interest rates."
+        },
+        {
+          "label": "Poor",
+          "min": 300,
+          "max": 579,
+          "color": "#D50000",
+          "description": "Well below average. Very difficult to get approved; secured cards may help rebuild."
+        }
+      ],
+      "factors": [
+        {
+          "name": "Payment History",
+          "weight": 35,
+          "description": "Whether you pay your bills on time. A single missed payment can significantly drop your score.",
+          "impact": "highest",
+          "details": [
+            "On-time payments are the single most important factor",
+            "Late payments stay on report for 7 years",
+            "30-day late has less impact than 60 or 90-day late",
+            "Recent missed payments hurt more than older ones",
+            "Collections and charge-offs cause severe damage"
+          ]
+        },
+        {
+          "name": "Credit Utilization",
+          "weight": 30,
+          "description": "The ratio of your current credit card balances to your credit limits.",
+          "impact": "highest",
+          "details": [
+            "Keep utilization below 30% across all cards",
+            "Ideal target is under 10% for best scores",
+            "Calculated both per-card and overall",
+            "Paying down balances has immediate effect",
+            "High utilization signals financial stress to lenders"
+          ]
+        },
+        {
+          "name": "Length of Credit History",
+          "weight": 15,
+          "description": "How long you've had credit accounts, including average age and age of oldest/newest accounts.",
+          "impact": "medium",
+          "details": [
+            "Longer history generally means better scores",
+            "Average age of all accounts matters",
+            "Age of oldest account is considered",
+            "Opening many new accounts lowers average age",
+            "Keep old accounts open even if unused"
+          ]
+        },
+        {
+          "name": "Credit Mix",
+          "weight": 10,
+          "description": "The variety of credit types you manage: credit cards, loans, mortgage, etc.",
+          "impact": "low",
+          "details": [
+            "Mix of revolving (cards) and installment (loans) is ideal",
+            "Don't open accounts just to improve mix",
+            "Having a mortgage typically boosts this factor",
+            "Auto loans and student loans count positively",
+            "Personal loans are counted in mix"
+          ]
+        },
+        {
+          "name": "New Credit",
+          "weight": 10,
+          "description": "Recent credit inquiries and newly opened accounts.",
+          "impact": "low",
+          "details": [
+            "Hard inquiries stay on report for 2 years",
+            "Multiple loan inquiries in 14-45 days may count as one",
+            "New accounts lower average account age",
+            "Rate shopping for mortgages/auto loans is protected",
+            "Soft inquiries (pre-approval checks) don't affect score"
+          ]
+        }
+      ],
+      "keyDifferences": [
+        "Most widely used score by lenders — used in 90% of U.S. lending decisions",
+        "Ignores paid-off collection accounts (version 8 improvement)",
+        "More sensitive to high credit card utilization than older FICO versions",
+        "Authorized user accounts are counted (helps credit building)",
+        "Isolated late payments on otherwise clean file treated more leniently"
+      ],
+      "commonLenders": [
+        "Bank of America",
+        "Chase",
+        "Wells Fargo",
+        "Citibank",
+        "Capital One",
+        "Discover",
+        "American Express",
+        "Most major credit unions",
+        "Virtually all mortgage lenders",
+        "Auto dealership financing"
+      ],
+      "improvementTips": [
+        {
+          "tip": "Pay every bill on time, every month",
+          "priority": 1,
+          "impact": "Payment history is 35% of your score — even one missed payment can drop you 50-100 points"
+        },
+        {
+          "tip": "Pay down credit card balances to below 10% utilization",
+          "priority": 2,
+          "impact": "Credit utilization is 30% of your score and responds immediately when balances drop"
+        },
+        {
+          "tip": "Don't close old credit card accounts",
+          "priority": 3,
+          "impact": "Closing old accounts reduces available credit and shortens average account age"
+        },
+        {
+          "tip": "Avoid applying for multiple new cards in a short period",
+          "priority": 4,
+          "impact": "Each hard inquiry can reduce score 5-10 points and new accounts lower average age"
+        },
+        {
+          "tip": "Dispute any errors on your credit report immediately",
+          "priority": 5,
+          "impact": "Errors can unfairly suppress your score; disputes are free through AnnualCreditReport.com"
+        },
+        {
+          "tip": "Become an authorized user on a trusted person's old, low-utilization card",
+          "priority": 6,
+          "impact": "FICO 8 counts authorized user accounts, which can add positive history quickly"
+        },
+        {
+          "tip": "Use Experian Boost to add utility and streaming payments",
+          "priority": 7,
+          "impact": "Can add up to 15 points for those with thin credit files"
+        }
+      ]
+    },
+    {
+      "id": "fico9",
+      "name": "FICO Score 9",
+      "shortName": "FICO 9",
+      "type": "fico",
+      "version": 9,
+      "range": {
+        "min": 300,
+        "max": 850
+      },
+      "tiers": [
+        {
+          "label": "Exceptional",
+          "min": 800,
+          "max": 850,
+          "color": "#00C853",
+          "description": "Top tier creditworthiness. Best rates available."
+        },
+        {
+          "label": "Very Good",
+          "min": 740,
+          "max": 799,
+          "color": "#64DD17",
+          "description": "Above average. Very competitive rates."
+        },
+        {
+          "label": "Good",
+          "min": 670,
+          "max": 739,
+          "color": "#FFD600",
+          "description": "Near average. Approved by most lenders."
+        },
+        {
+          "label": "Fair",
+          "min": 580,
+          "max": 669,
+          "color": "#FF6D00",
+          "description": "Below average. Higher rates, limited options."
+        },
+        {
+          "label": "Poor",
+          "min": 300,
+          "max": 579,
+          "color": "#D50000",
+          "description": "Significant credit challenges. Focus on rebuilding."
+        }
+      ],
+      "factors": [
+        {
+          "name": "Payment History",
+          "weight": 35,
+          "description": "Record of on-time versus late payments across all accounts.",
+          "impact": "highest",
+          "details": [
+            "Medical collections weighted less heavily than in FICO 8",
+            "Paid collections (including medical) ignored entirely",
+            "On-time payment streak is heavily rewarded",
+            "Recency of missed payment matters significantly",
+            "Bankruptcy history still heavily penalized"
+          ]
+        },
+        {
+          "name": "Credit Utilization",
+          "weight": 30,
+          "description": "Balance-to-limit ratio across revolving accounts.",
+          "impact": "highest",
+          "details": [
+            "Both individual card and aggregate utilization measured",
+            "Rental payment history can now be factored in",
+            "Consistent low utilization over time rewarded",
+            "Maxed-out cards heavily penalized",
+            "Zero balance is ideal but even near-zero is excellent"
+          ]
+        },
+        {
+          "name": "Length of Credit History",
+          "weight": 15,
+          "description": "Age of oldest account, newest account, and average age.",
+          "impact": "medium",
+          "details": [
+            "Same weighting as FICO 8",
+            "Age of your oldest revolving account matters most",
+            "Keeping oldest card open is critical",
+            "Time since last account opening considered",
+            "Longer history signals stability to lenders"
+          ]
+        },
+        {
+          "name": "Credit Mix",
+          "weight": 10,
+          "description": "Diversity of credit types across installment and revolving accounts.",
+          "impact": "low",
+          "details": [
+            "Rental payment tradelines can now factor in credit mix",
+            "More types of credit = more positive signal",
+            "Mortgage + auto + revolving = strong mix",
+            "Student loans count toward credit mix positively",
+            "Not worth opening unnecessary accounts just for mix"
+          ]
+        },
+        {
+          "name": "New Credit",
+          "weight": 10,
+          "description": "Recent hard inquiries and newly opened credit accounts.",
+          "impact": "low",
+          "details": [
+            "Same rate-shopping protections as FICO 8",
+            "Opening multiple new accounts in short window is risky",
+            "Hard inquiries fade in impact after 12 months",
+            "Pre-approval soft pulls do not affect score",
+            "Account opening date is tracked for up to 2 years"
+          ]
+        }
+      ],
+      "keyDifferences": [
+        "Medical collections in collections are weighted less than other collection types",
+        "Paid collections of any kind (including medical) are completely ignored",
+        "Rental payment history can be incorporated if reported by landlord",
+        "More forgiving of medical debt situations",
+        "Not yet widely adopted — GSEs (Fannie/Freddie) haven't fully transitioned",
+        "Designed to be more predictive of borrower risk",
+        "Unpaid medical collections still count, but less severely than FICO 8"
+      ],
+      "commonLenders": [
+        "Some forward-thinking credit unions",
+        "Select online lenders",
+        "Some mortgage lenders beginning transition",
+        "Navy Federal Credit Union (select products)",
+        "Pentagon Federal Credit Union (select products)",
+        "Gradually being adopted as GSE transition completes"
+      ],
+      "improvementTips": [
+        {
+          "tip": "Pay off any outstanding medical collections",
+          "priority": 1,
+          "impact": "Paid medical collections are completely ignored by FICO 9 — massive score recovery possible"
+        },
+        {
+          "tip": "Ask your landlord to report rental payments to credit bureaus",
+          "priority": 2,
+          "impact": "Rental payment history can now help your score under FICO 9 — especially for thin-file consumers"
+        },
+        {
+          "tip": "Negotiate 'pay-for-delete' on non-medical collections",
+          "priority": 3,
+          "impact": "While paid collections help in FICO 9, removal is even better for all versions"
+        },
+        {
+          "tip": "Maintain pristine payment history across all accounts",
+          "priority": 4,
+          "impact": "Payment history at 35% remains the dominant factor — no shortcuts here"
+        },
+        {
+          "tip": "Keep utilization under 10% across all cards",
+          "priority": 5,
+          "impact": "Same utilization sensitivity as FICO 8 — low balances are always rewarded"
+        },
+        {
+          "tip": "Use Experian RentBureau or services like Rental Kharma",
+          "priority": 6,
+          "impact": "Third-party rental reporting services can get your on-time rent payments into your file"
+        }
+      ]
+    },
+    {
+      "id": "vantage30",
+      "name": "VantageScore 3.0",
+      "shortName": "VS 3.0",
+      "type": "vantagescore",
+      "version": "3.0",
+      "range": {
+        "min": 300,
+        "max": 850
+      },
+      "tiers": [
+        {
+          "label": "Excellent",
+          "min": 781,
+          "max": 850,
+          "color": "#00C853",
+          "description": "Prime borrower. Best available rates and terms."
+        },
+        {
+          "label": "Good",
+          "min": 661,
+          "max": 780,
+          "color": "#64DD17",
+          "description": "Near-prime. Competitive rates from most lenders."
+        },
+        {
+          "label": "Fair",
+          "min": 601,
+          "max": 660,
+          "color": "#FFD600",
+          "description": "Subprime range. Higher rates, some lender rejections."
+        },
+        {
+          "label": "Poor",
+          "min": 500,
+          "max": 600,
+          "color": "#FF6D00",
+          "description": "Deep subprime. Limited to secured products."
+        },
+        {
+          "label": "Very Poor",
+          "min": 300,
+          "max": 499,
+          "color": "#D50000",
+          "description": "Significant rebuilding required."
+        }
+      ],
+      "factors": [
+        {
+          "name": "Payment History",
+          "weight": 40,
+          "description": "On-time payment track record — the most critical factor in VantageScore.",
+          "impact": "highest",
+          "details": [
+            "Weighted more heavily than in FICO (40% vs 35%)",
+            "Extremely influential — even one missed payment is damaging",
+            "Medical collections treated somewhat differently",
+            "Public records (judgments, bankruptcies) counted here",
+            "Tax liens and civil judgments are included"
+          ]
+        },
+        {
+          "name": "Age and Type of Credit",
+          "weight": 21,
+          "description": "Length of credit history combined with diversity of credit types.",
+          "impact": "high",
+          "details": [
+            "Unique to VantageScore: combines FICO's 'Length' and 'Mix' into one factor",
+            "Older, more diverse credit profiles score higher",
+            "Time since oldest account opened is weighted heavily",
+            "Having both installment and revolving credit is important",
+            "Even a single account can generate a score after 1 month"
+          ]
+        },
+        {
+          "name": "Credit Utilization",
+          "weight": 20,
+          "description": "Percentage of available revolving credit currently in use.",
+          "impact": "high",
+          "details": [
+            "Both total and per-card utilization are measured",
+            "Lower is always better — aim under 30%",
+            "High utilization is a leading predictor of default in this model",
+            "Paying statement balance monthly avoids utilization spike",
+            "VantageScore is particularly sensitive to maxed-out cards"
+          ]
+        },
+        {
+          "name": "Balances",
+          "weight": 11,
+          "description": "Total amounts owed across all credit accounts (not just utilization).",
+          "impact": "medium",
+          "details": [
+            "Separate from utilization — looks at raw dollar amounts",
+            "High overall debt load can hurt even with low utilization ratio",
+            "Installment loan balances (auto, mortgage) factor in",
+            "Recent balance trends matter — are you growing or shrinking debt?",
+            "High total debt signals risk to VantageScore model"
+          ]
+        },
+        {
+          "name": "Recent Credit",
+          "weight": 5,
+          "description": "New accounts opened and hard inquiries in recent months.",
+          "impact": "low",
+          "details": [
+            "Less sensitive to inquiries than FICO",
+            "Opening many new accounts is still risky",
+            "Inquiries older than 2 years are not considered",
+            "Rate shopping window applies similarly to FICO",
+            "New accounts temporarily lower average account age"
+          ]
+        },
+        {
+          "name": "Available Credit",
+          "weight": 3,
+          "description": "Total credit limit across all revolving accounts.",
+          "impact": "lowest",
+          "details": [
+            "More available credit (high limits) is a small positive signal",
+            "Don't open accounts just to increase limits",
+            "Requesting credit limit increases can help this factor",
+            "Closing cards reduces available credit and hurts this factor",
+            "Very small weight but worth being aware of"
+          ]
+        }
+      ],
+      "keyDifferences": [
+        "Created jointly by all three bureaus (Equifax, Experian, TransUnion)",
+        "Can score consumers with as little as 1 month of credit history (FICO requires 6 months)",
+        "Combines credit age and credit mix into a single factor",
+        "Medical collection accounts are excluded after they are paid",
+        "Traffic tickets and non-loan fines do not appear",
+        "Scoring tiers are different — 'Excellent' starts at 781, not 800",
+        "Widely used for free credit score monitoring (Credit Karma uses VantageScore)"
+      ],
+      "commonLenders": [
+        "Credit Karma (monitoring)",
+        "Capital One (CreditWise monitoring)",
+        "Chase (Credit Journey monitoring)",
+        "Some auto lenders",
+        "Some personal loan lenders",
+        "LendingClub",
+        "Some smaller credit unions",
+        "TransUnion direct products"
+      ],
+      "improvementTips": [
+        {
+          "tip": "Prioritize payment history above all else — it's 40% of your VantageScore",
+          "priority": 1,
+          "impact": "Higher weight than FICO — every on-time payment matters more here"
+        },
+        {
+          "tip": "If you have thin credit, open even one account — VantageScore can score you after just 1 month",
+          "priority": 2,
+          "impact": "Enables credit scoring for new-to-credit consumers much faster than FICO"
+        },
+        {
+          "tip": "Build both revolving and installment credit for the Age+Type combined factor",
+          "priority": 3,
+          "impact": "This combined factor accounts for 21% — diversity of account types matters here"
+        },
+        {
+          "tip": "Request credit limit increases without a hard pull where possible",
+          "priority": 4,
+          "impact": "Improves both Available Credit factor and lowers utilization ratio simultaneously"
+        },
+        {
+          "tip": "Pay down overall debt load, not just card balances",
+          "priority": 5,
+          "impact": "VantageScore weighs total balances separately from utilization — reduce all debt"
+        },
+        {
+          "tip": "Pay off medical collections — VantageScore 3.0 ignores paid medical collections",
+          "priority": 6,
+          "impact": "Settling medical debt can immediately improve your score under this model"
+        }
+      ]
+    },
+    {
+      "id": "vantage40",
+      "name": "VantageScore 4.0",
+      "shortName": "VS 4.0",
+      "type": "vantagescore",
+      "version": "4.0",
+      "range": {
+        "min": 300,
+        "max": 850
+      },
+      "tiers": [
+        {
+          "label": "Excellent",
+          "min": 781,
+          "max": 850,
+          "color": "#00C853",
+          "description": "Prime tier. Lowest rates, highest approval odds."
+        },
+        {
+          "label": "Good",
+          "min": 661,
+          "max": 780,
+          "color": "#64DD17",
+          "description": "Near-prime. Most credit products available."
+        },
+        {
+          "label": "Fair",
+          "min": 601,
+          "max": 660,
+          "color": "#FFD600",
+          "description": "Subprime. Higher rates, limited products."
+        },
+        {
+          "label": "Poor",
+          "min": 500,
+          "max": 600,
+          "color": "#FF6D00",
+          "description": "Deep subprime. Secured products only."
+        },
+        {
+          "label": "Very Poor",
+          "min": 300,
+          "max": 499,
+          "color": "#D50000",
+          "description": "Significant negative history. Begin rebuilding immediately."
+        }
+      ],
+      "factors": [
+        {
+          "name": "Payment History",
+          "weight": 41,
+          "description": "Track record of paying bills on time across all credit accounts.",
+          "impact": "highest",
+          "details": [
+            "Highest weight of any VantageScore version",
+            "Trended data: considers payment patterns over time, not just current snapshot",
+            "Consistently paying in full vs. minimum payments is differentiated",
+            "Medical collections removed from score regardless of payment status after July 2025",
+            "Buy Now Pay Later (BNPL) data beginning to be incorporated"
+          ]
+        },
+        {
+          "name": "Depth of Credit",
+          "weight": 20,
+          "description": "Length of credit history, age of accounts, and diversity of credit types.",
+          "impact": "high",
+          "details": [
+            "Renamed from 'Age and Type of Credit' in VS 3.0",
+            "Incorporates trended data — how accounts have aged over time",
+            "Considers whether accounts are trending toward higher or lower balances",
+            "Longer, more diverse history scores progressively better",
+            "Rental and utility payment data can be incorporated via trended datasets"
+          ]
+        },
+        {
+          "name": "Credit Utilization",
+          "weight": 20,
+          "description": "Current balances as a percentage of total credit limits on revolving accounts.",
+          "impact": "high",
+          "details": [
+            "Uses trended utilization — average over past 24 months, not just today's snapshot",
+            "Consumers who consistently pay down balances score higher than those who carry constant balances",
+            "A consumer who paid off debt recently scores better than one who always had low debt",
+            "Trend direction (improving vs. worsening) is factored in",
+            "Per-card and aggregate utilization both measured"
+          ]
+        },
+        {
+          "name": "Recent Credit",
+          "weight": 11,
+          "description": "New accounts and hard inquiries from the past 24 months.",
+          "impact": "medium",
+          "details": [
+            "Trended inquiry data helps distinguish rate shoppers from credit seekers",
+            "BNPL inquiries tracked separately",
+            "Cluster of inquiries in same category treated as single inquiry",
+            "New account openings are assessed in context of overall credit behavior",
+            "Recent negative events weighted more heavily than older ones"
+          ]
+        },
+        {
+          "name": "Balances",
+          "weight": 6,
+          "description": "Total outstanding balances across all credit accounts.",
+          "impact": "low",
+          "details": [
+            "Considers absolute dollar amounts of debt carried",
+            "Mortgage and auto balances considered alongside revolving debt",
+            "Downward balance trend over time is a positive signal",
+            "High total debt may indicate overextension",
+            "Reduced weight vs. VantageScore 3.0 (11% to 6%)"
+          ]
+        },
+        {
+          "name": "Available Credit",
+          "weight": 2,
+          "description": "Remaining credit available across revolving accounts.",
+          "impact": "lowest",
+          "details": [
+            "Higher available credit is a slight positive",
+            "Requesting limit increases (without hard pull) can help",
+            "Closing cards reduces available credit and hurts this and utilization",
+            "Very minor factor but contributes to overall profile",
+            "Credit limit growth over time is a positive behavioral signal"
+          ]
+        }
+      ],
+      "keyDifferences": [
+        "First major scoring model to use 'trended data' — evaluates credit behavior over 24 months, not just a snapshot",
+        "Distinguishes between consumers who pay in full vs. those who carry balances",
+        "Medical collection accounts removed from scoring entirely (per new CFPB guidance effective 2025)",
+        "BNPL (Buy Now Pay Later) data integration underway",
+        "Being considered by Fannie Mae and Freddie Mac for GSE mortgage lending",
+        "Utility and telecom payment data can be factored in through trended datasets",
+        "More predictive of future default risk due to behavioral trend analysis"
+      ],
+      "commonLenders": [
+        "TransUnion products and monitoring",
+        "Some progressive credit unions",
+        "Selected online lenders",
+        "Mortgage lenders transitioning from FICO 5/4/2 to newer models",
+        "Fannie Mae and Freddie Mac (transition in progress)",
+        "Some auto lenders",
+        "Student loan refinancing lenders"
+      ],
+      "improvementTips": [
+        {
+          "tip": "Pay more than the minimum — consistently paying in full signals responsible behavior in trended data",
+          "priority": 1,
+          "impact": "VantageScore 4.0 sees whether you carry balances or pay in full — full payers score higher"
+        },
+        {
+          "tip": "Show a consistent downward trend in your credit utilization over time",
+          "priority": 2,
+          "impact": "Trended utilization rewards consumers who are consistently improving their debt ratio"
+        },
+        {
+          "tip": "All medical collections are being removed — focus on non-medical debt",
+          "priority": 3,
+          "impact": "Medical debt no longer hurts VantageScore 4.0 — redirect effort to other collections"
+        },
+        {
+          "tip": "Maintain accounts over many years without closing them",
+          "priority": 4,
+          "impact": "Depth of credit (20%) rewards long, stable account history with positive trends"
+        },
+        {
+          "tip": "Avoid opening many new accounts in a short window",
+          "priority": 5,
+          "impact": "Recent credit behavior is weighted at 11% — clustering of new accounts raises red flags"
+        },
+        {
+          "tip": "Ask your utility providers if they report to credit bureaus, or use Experian Boost",
+          "priority": 6,
+          "impact": "VS 4.0 can incorporate utility and telecom trended data — positive payment history helps"
+        }
+      ]
+    },
+    {
+      "id": "equifax",
+      "name": "Equifax Credit Score",
+      "shortName": "Equifax",
+      "type": "bureau",
+      "bureauName": "Equifax",
+      "range": {
+        "min": 280,
+        "max": 850
+      },
+      "tiers": [
+        {
+          "label": "Exceptional",
+          "min": 800,
+          "max": 850,
+          "color": "#00C853",
+          "description": "Best possible creditworthiness in Equifax's view."
+        },
+        {
+          "label": "Very Good",
+          "min": 740,
+          "max": 799,
+          "color": "#64DD17",
+          "description": "Above-average profile. Favorable terms expected."
+        },
+        {
+          "label": "Good",
+          "min": 670,
+          "max": 739,
+          "color": "#FFD600",
+          "description": "Meets most lenders' minimum requirements."
+        },
+        {
+          "label": "Fair",
+          "min": 580,
+          "max": 669,
+          "color": "#FF6D00",
+          "description": "Some approval risk. Higher rates likely."
+        },
+        {
+          "label": "Poor",
+          "min": 280,
+          "max": 579,
+          "color": "#D50000",
+          "description": "Below average. Rebuilding recommended."
+        }
+      ],
+      "factors": [
+        {
+          "name": "Payment History",
+          "weight": 35,
+          "description": "Timeliness of payments on all credit accounts.",
+          "impact": "highest",
+          "details": [
+            "Equifax tracks severity: 30, 60, 90+ day lates",
+            "Collections and charge-offs appear in this category",
+            "Public records (bankruptcies, judgments) affect this factor",
+            "Most recent 24 months of payment history given highest weight",
+            "Consistent on-time payments over years is most powerful"
+          ]
+        },
+        {
+          "name": "Amounts Owed",
+          "weight": 30,
+          "description": "Total balances relative to credit limits and outstanding loan amounts.",
+          "impact": "highest",
+          "details": [
+            "Credit card utilization is primary measure",
+            "Equifax also weighs total debt load across all accounts",
+            "Installment loan balances relative to original loan amount",
+            "Having mortgages counted here but weighted differently than revolving",
+            "High balances on installment loans near original amount signal risk"
+          ]
+        },
+        {
+          "name": "Length of Credit History",
+          "weight": 15,
+          "description": "Duration of credit history and account ages.",
+          "impact": "medium",
+          "details": [
+            "Equifax considers time since accounts were opened",
+            "Time since each account type was last used",
+            "Overall age of oldest account",
+            "Average age of all open accounts",
+            "Long, clean history is the most powerful positive"
+          ]
+        },
+        {
+          "name": "Credit Mix",
+          "weight": 10,
+          "description": "Types of credit in your portfolio.",
+          "impact": "low",
+          "details": [
+            "Mortgage, auto, personal loan, and credit cards",
+            "Wider mix indicates ability to handle multiple credit types",
+            "Student loans count as installment credit",
+            "Don't open accounts purely to diversify",
+            "Equifax weights this similarly to FICO 8"
+          ]
+        },
+        {
+          "name": "New Credit",
+          "weight": 10,
+          "description": "Recent applications and new account openings.",
+          "impact": "low",
+          "details": [
+            "Hard inquiries from past 12 months most impactful",
+            "New accounts opened within past 12 months tracked",
+            "Equifax has rate-shopping protections for mortgage, auto, student loans",
+            "Multiple inquiries in 45-day window may count as one",
+            "Pre-qualification soft pulls do not appear"
+          ]
+        }
+      ],
+      "keyDifferences": [
+        "Has a unique minimum score floor of 280 instead of 300 (though rarely seen in practice)",
+        "Equifax uses its own proprietary scoring model (Equifax Credit Score) alongside FICO and VantageScore",
+        "Major breach in 2017 exposed 147 million consumers — consider a freeze if not actively applying",
+        "Equifax is commonly used for mortgage lending alongside TransUnion",
+        "Equifax Beacon Score is the proprietary version used by some lenders",
+        "Equifax workforce solutions division has extensive employment verification data",
+        "Some lenders use FICO Score 5 calculated from Equifax data specifically for mortgages"
+      ],
+      "commonLenders": [
+        "Mortgage lenders (pull all three bureaus)",
+        "Auto lenders",
+        "Bank of America",
+        "Wells Fargo",
+        "Citibank",
+        "Department stores (proprietary cards)",
+        "USAA",
+        "Navy Federal Credit Union"
+      ],
+      "improvementTips": [
+        {
+          "tip": "Place a free credit freeze at Equifax if not actively applying for credit",
+          "priority": 1,
+          "impact": "Protects against identity theft; freeze/unfreeze is free and instant at Equifax.com"
+        },
+        {
+          "tip": "Check your Equifax report specifically at AnnualCreditReport.com — errors vary by bureau",
+          "priority": 2,
+          "impact": "Each bureau's data can differ; dispute Equifax-specific errors directly with Equifax"
+        },
+        {
+          "tip": "Maintain low utilization on all revolving accounts — amounts owed is 30%",
+          "priority": 3,
+          "impact": "Same as FICO guidance — keep all cards under 30%, ideally under 10%"
+        },
+        {
+          "tip": "If you have a Beacon Score concern, check your Equifax file for tradeline errors",
+          "priority": 4,
+          "impact": "Proprietary Beacon scores can differ from generic FICO; Equifax-specific errors affect it most"
+        },
+        {
+          "tip": "Sign up for Equifax Core Credit monitoring (free) to track your Equifax score",
+          "priority": 5,
+          "impact": "Early warning of changes — especially important post-2017 breach"
+        }
+      ]
+    },
+    {
+      "id": "experian",
+      "name": "Experian Credit Score",
+      "shortName": "Experian",
+      "type": "bureau",
+      "bureauName": "Experian",
+      "range": {
+        "min": 300,
+        "max": 850
+      },
+      "tiers": [
+        {
+          "label": "Exceptional",
+          "min": 800,
+          "max": 850,
+          "color": "#00C853",
+          "description": "Elite credit profile. Top-tier offers from virtually all lenders."
+        },
+        {
+          "label": "Very Good",
+          "min": 740,
+          "max": 799,
+          "color": "#64DD17",
+          "description": "Well above average. Excellent approval odds."
+        },
+        {
+          "label": "Good",
+          "min": 670,
+          "max": 739,
+          "color": "#FFD600",
+          "description": "Average range. Most lenders will approve."
+        },
+        {
+          "label": "Fair",
+          "min": 580,
+          "max": 669,
+          "color": "#FF6D00",
+          "description": "Some risk. Higher rates, more scrutiny."
+        },
+        {
+          "label": "Poor",
+          "min": 300,
+          "max": 579,
+          "color": "#D50000",
+          "description": "Significant challenges. Focus on fundamentals."
+        }
+      ],
+      "factors": [
+        {
+          "name": "Payment History",
+          "weight": 35,
+          "description": "History of on-time and late payments across all credit accounts.",
+          "impact": "highest",
+          "details": [
+            "Experian tracks derogatory marks with high precision",
+            "Charge-offs, collections, and bankruptcies recorded",
+            "Positive payment history on installment loans weighted well",
+            "Experian includes some utility and telecom data (where reported)",
+            "Foreclosures and repossessions appear in this section"
+          ]
+        },
+        {
+          "name": "Credit Utilization",
+          "weight": 30,
+          "description": "Revolving credit balance relative to total credit limit.",
+          "impact": "highest",
+          "details": [
+            "Experian Boost allows adding utility and streaming payments",
+            "Both per-card and aggregate utilization tracked",
+            "Experian may report slightly different balances than other bureaus",
+            "Statement date vs. due date balance differences matter",
+            "Request credit limit increases to improve this ratio"
+          ]
+        },
+        {
+          "name": "Length of Credit History",
+          "weight": 15,
+          "description": "Age metrics across all accounts.",
+          "impact": "medium",
+          "details": [
+            "Experian keeps closed accounts on file for 10 years (positive) or 7 years (negative)",
+            "Positive closed accounts continue aging on Experian longer than other bureaus in some cases",
+            "Average age of open accounts",
+            "Age of oldest account",
+            "Time since most recent activity"
+          ]
+        },
+        {
+          "name": "Credit Mix",
+          "weight": 10,
+          "description": "Variety of credit account types.",
+          "impact": "low",
+          "details": [
+            "Installment: mortgage, auto, student, personal loans",
+            "Revolving: credit cards, HELOCs",
+            "Experian Boost can add utility/streaming as quasi-credit-mix signal",
+            "Diverse portfolio signals credit management experience",
+            "Same general guidance as FICO — don't open accounts purely for mix"
+          ]
+        },
+        {
+          "name": "New Credit",
+          "weight": 10,
+          "description": "Hard inquiries and newly opened accounts.",
+          "impact": "low",
+          "details": [
+            "Experian records all hard inquiries for 2 years",
+            "Only last 12 months of inquiries affect score",
+            "Experian rate-shopping window: 14-45 days depending on model",
+            "New accounts created within past 12 months weighted most",
+            "Pre-approval and monitoring are soft pulls — no impact"
+          ]
+        }
+      ],
+      "keyDifferences": [
+        "Experian Boost is a unique free tool that can add utility, phone, and streaming payments to your Experian file",
+        "Experian is the only bureau that offers Experian Boost — can add 10-15 points for thin-file consumers",
+        "Experian is most commonly pulled by credit card issuers",
+        "Experian may have different account data than Equifax or TransUnion (not all creditors report to all three)",
+        "Experian's FICO Score 2 is used specifically for mortgage underwriting",
+        "Experian has the most robust fraud detection tools",
+        "Free FICO Score 8 available directly through Experian (rare — most free scores are VantageScore)"
+      ],
+      "commonLenders": [
+        "American Express (primarily Experian)",
+        "Barclays (primarily Experian)",
+        "Chase (Experian + others)",
+        "Discover (primarily Experian)",
+        "Capital One (all three bureaus)",
+        "Most credit card issuers check Experian",
+        "Some auto lenders",
+        "Student loan servicers"
+      ],
+      "improvementTips": [
+        {
+          "tip": "Use Experian Boost immediately — it's free and can add 10-15 points with no downside",
+          "priority": 1,
+          "impact": "Adds utility, phone, and Netflix/streaming on-time payments to your Experian report — unique to this bureau"
+        },
+        {
+          "tip": "Monitor your Experian report for accounts that other bureaus may not have",
+          "priority": 2,
+          "impact": "Some creditors only report to Experian — errors here won't show up on Equifax/TransUnion checks"
+        },
+        {
+          "tip": "Time your credit card payments before the statement closing date",
+          "priority": 3,
+          "impact": "Lenders report balances on statement close — paying early shows lower utilization to Experian"
+        },
+        {
+          "tip": "Check if your card issuer provides a free FICO score based on Experian data",
+          "priority": 4,
+          "impact": "Knowing your Experian-based FICO helps you target improvements for card approvals"
+        },
+        {
+          "tip": "Freeze your Experian report when not applying for credit",
+          "priority": 5,
+          "impact": "Prevents unauthorized pulls; unfreeze is instant at Experian.com"
+        }
+      ]
+    },
+    {
+      "id": "transunion",
+      "name": "TransUnion Credit Score",
+      "shortName": "TransUnion",
+      "type": "bureau",
+      "bureauName": "TransUnion",
+      "range": {
+        "min": 300,
+        "max": 850
+      },
+      "tiers": [
+        {
+          "label": "Exceptional",
+          "min": 800,
+          "max": 850,
+          "color": "#00C853",
+          "description": "Excellent credit health. Premium products and rates."
+        },
+        {
+          "label": "Very Good",
+          "min": 740,
+          "max": 799,
+          "color": "#64DD17",
+          "description": "Strong profile. Above-average rates and terms."
+        },
+        {
+          "label": "Good",
+          "min": 670,
+          "max": 739,
+          "color": "#FFD600",
+          "description": "Solid standing. Approved by most mainstream lenders."
+        },
+        {
+          "label": "Fair",
+          "min": 580,
+          "max": 669,
+          "color": "#FF6D00",
+          "description": "Below average. Some risk to lenders."
+        },
+        {
+          "label": "Poor",
+          "min": 300,
+          "max": 579,
+          "color": "#D50000",
+          "description": "Significant rebuilding required."
+        }
+      ],
+      "factors": [
+        {
+          "name": "Payment History",
+          "weight": 35,
+          "description": "On-time payment track record across all credit accounts.",
+          "impact": "highest",
+          "details": [
+            "TransUnion tracks employment history alongside payment data",
+            "Public records (bankruptcies, civil judgments) tracked meticulously",
+            "Historical late payments weighted by severity and recency",
+            "TransUnion may receive data from creditors other bureaus don't",
+            "Consistent on-time record is the most powerful positive signal"
+          ]
+        },
+        {
+          "name": "Amounts Owed",
+          "weight": 30,
+          "description": "Current balances relative to credit limits.",
+          "impact": "highest",
+          "details": [
+            "Both per-card and total utilization ratio",
+            "TransUnion CreditVision adds trended data for utilization history",
+            "Installment loan pay-down progress is a positive signal",
+            "High revolving balances relative to limits is very damaging",
+            "Zero balance on all cards (while keeping accounts open) is ideal"
+          ]
+        },
+        {
+          "name": "Length of Credit History",
+          "weight": 15,
+          "description": "Account age and overall credit history duration.",
+          "impact": "medium",
+          "details": [
+            "TransUnion CreditVision analyzes 30 months of account behavior",
+            "Average age of open accounts",
+            "Time since oldest account opened",
+            "Time since most recent account opened",
+            "Long, consistent history is the gold standard"
+          ]
+        },
+        {
+          "name": "Credit Mix",
+          "weight": 10,
+          "description": "Diversity of credit account types.",
+          "impact": "low",
+          "details": [
+            "Mortgage, auto, student loans, personal loans, credit cards",
+            "TransUnion may track alternative data like rental history (via CreditVision)",
+            "Greater diversity indicates broader credit management experience",
+            "Installment + revolving combination is ideal",
+            "Open account mix matters more than closed accounts here"
+          ]
+        },
+        {
+          "name": "New Credit",
+          "weight": 10,
+          "description": "Hard inquiries and recently opened accounts.",
+          "impact": "low",
+          "details": [
+            "TransUnion rate-shopping window protects multiple mortgage/auto inquiries",
+            "Hard inquiries visible for 2 years, impact fades after 12 months",
+            "New accounts signal risk when multiple opened simultaneously",
+            "TransUnion may be pulled more often for auto loans",
+            "Soft pulls (monitoring, pre-approval) never affect score"
+          ]
+        }
+      ],
+      "keyDifferences": [
+        "TransUnion CreditVision adds 30 months of trended data, showing behavioral patterns",
+        "TransUnion is frequently the primary bureau pulled for auto lending",
+        "TransUnion offers the most detailed employment history tracking of all three bureaus",
+        "Credit Karma provides TransUnion VantageScore 3.0 for free",
+        "FICO Score 4 (based on TransUnion data) is used for mortgage underwriting",
+        "TransUnion may have data from lenders that don't report to Equifax or Experian",
+        "TransUnion's SmartMove product is used for tenant screening"
+      ],
+      "commonLenders": [
+        "Auto dealers and auto lenders (TransUnion is frequently preferred)",
+        "Credit Karma (monitoring — TransUnion VantageScore)",
+        "Pentagon Federal Credit Union",
+        "USAA",
+        "TD Bank",
+        "Synchrony Bank (store cards)",
+        "Many regional credit unions",
+        "Apartment rental applications (SmartMove)"
+      ],
+      "improvementTips": [
+        {
+          "tip": "If applying for an auto loan, focus on improving your TransUnion score specifically",
+          "priority": 1,
+          "impact": "Auto lenders frequently pull TransUnion — targeted improvements here can save thousands in interest"
+        },
+        {
+          "tip": "Use Credit Karma to monitor your TransUnion VantageScore for free",
+          "priority": 2,
+          "impact": "Free ongoing monitoring with alerts for new accounts, inquiries, and score changes"
+        },
+        {
+          "tip": "Show improving utilization trends — TransUnion CreditVision looks at 30-month history",
+          "priority": 3,
+          "impact": "Behavioral trends over time matter; consistently reducing balances signals positive trajectory"
+        },
+        {
+          "tip": "Check TransUnion for accounts that may not be on your other bureau reports",
+          "priority": 4,
+          "impact": "Some lenders only report to TransUnion — errors or positives here are invisible on other bureau checks"
+        },
+        {
+          "tip": "Consider applying for rental credit reporting to build your TransUnion file",
+          "priority": 5,
+          "impact": "Services like RentTrack or PayYourRent report to TransUnion — rental history can build your file"
+        }
+      ]
+    }
+  ],
+  "generalGuidance": {
+    "universalTips": [
+      "Check all three bureau reports annually at AnnualCreditReport.com — it's free and federally mandated",
+      "Set up autopay for at least the minimum due on all accounts to prevent missed payments",
+      "Dispute errors in writing and keep records — bureaus have 30 days to investigate",
+      "Credit freezes at all three bureaus are free and instant — use them when not actively applying",
+      "A mix of credit types is better than many accounts of one type",
+      "Time heals most credit wounds — bankruptcy impact diminishes significantly after 3-4 years",
+      "Never pay a credit repair company to do things you can do yourself for free"
+    ],
+    "commonMyths": [
+      {
+        "myth": "Checking your own credit hurts your score",
+        "fact": "Checking your own credit is a soft inquiry and never affects any score"
+      },
+      {
+        "myth": "Carrying a small balance helps your score",
+        "fact": "Paying your balance in full every month is better than carrying any balance"
+      },
+      {
+        "myth": "Closing old cards improves your score",
+        "fact": "Closing old cards reduces available credit and shortens history — both negative"
+      },
+      {
+        "myth": "All scoring models are the same",
+        "fact": "FICO and VantageScore use different algorithms; your score can vary 20-50 points between models"
+      },
+      {
+        "myth": "You only have one credit score",
+        "fact": "You have dozens of scores — different models, different bureaus, different lender-specific versions"
+      },
+      {
+        "myth": "Income affects your credit score",
+        "fact": "Income is never included in credit score calculations, only your credit behavior"
+      }
+    ],
+    "scoreImpactTimeline": {
+      "immediate": [
+        "Paying down credit card balances (can improve score within 1-2 billing cycles)",
+        "Adding Experian Boost for utility/streaming payments",
+        "Disputing and removing an error from your report"
+      ],
+      "shortTerm": [
+        "Becoming an authorized user on a positive account (1-2 months)",
+        "Opening a secured credit card (first 3-6 months)",
+        "Clearing a collection with pay-for-delete negotiation"
+      ],
+      "longTerm": [
+        "Building a 7+ year history of on-time payments",
+        "Recovering from bankruptcy (major improvement after 2-3 years, fully resolved after 7-10)",
+        "Growing average account age through account longevity"
+      ]
+    }
+  }
+}
